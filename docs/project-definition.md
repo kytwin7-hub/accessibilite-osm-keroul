@@ -6,17 +6,19 @@ Comparaison des informations sur l’accessibilité des établissements aux pers
 
 L’étude portera sur un échantillon de 20 établissements au total.
 
+**Auteure :** Chelali Kamelia (chek1521@usherbrooke.ca)
+
 ## 2. Contexte et besoin
 
 Une personne en fauteuil roulant peut avoir besoin de connaître les conditions d’accès à un établissement avant de s’y rendre. Lorsque les informations sont absentes ou imprécises, il peut être difficile de préparer sa visite.
 
-Dans ce projet, je comparerai les informations disponibles dans OpenStreetMap et Kéroul pour 20 établissements situés dans les centres-villes de Sherbrooke, Trois-Rivières et Québec.
+Dans ce projet, je comparerai les informations disponibles dans OpenStreetMap (OSM) et Kéroul pour 20 établissements situés dans les centres-villes de Sherbrooke, Trois-Rivières et Québec.
 
 Je rechercherai les informations concernant les mêmes établissements dans les deux sources. Je présenterai les ressemblances, les différences et les informations manquantes dans un tableau comparatif.
 
 Les trois centres-villes seront les secteurs d’observation de l’étude. Ils permettront de recueillir des exemples dans plusieurs contextes locaux. Je ne chercherai pas à classer les villes ni à mesurer leur accessibilité globale.
 
-Ce projet sera une étude comparative. Il ne comprendra pas le développement d’une application Web ou mobile, ni d’une interface interactive.
+Ce projet sera une étude comparative. Il ne comprendra pas le développement d’une application Web ou mobile, ni d’une interface interactive. Python sera utilisé uniquement pour des scripts simples de préparation des données.
 
 Les résultats porteront sur les informations publiées dans les sources consultées. Ils ne constitueront pas une certification de l’accessibilité réelle des établissements.
 
@@ -32,10 +34,12 @@ Comparer les informations sur l’accessibilité en fauteuil roulant disponibles
 
 ### Objectifs spécifiques
 
-- Sélectionner 20 établissements selon des critères clairement décrits.
-- Relever les informations d’accessibilité disponibles dans les deux sources.
-- Organiser ces informations dans un tableau comparatif.
-- Présenter les principales ressemblances, différences et informations manquantes dans un court rapport.
+* Sélectionner 20 établissements selon des critères clairement décrits.
+* Extraire les informations d’accessibilité disponibles dans OpenStreetMap à l’aide de requêtes Overpass documentées.
+* Consulter les fiches Kéroul et relever les informations d’accessibilité disponibles.
+* Préparer les données à l’aide de scripts Python simples, tout en vérifiant manuellement les correspondances entre établissements.
+* Organiser les informations des deux sources dans un tableau comparatif, dans des colonnes séparées.
+* Présenter les principales ressemblances, différences et informations manquantes dans un court rapport.
 
 ## 5. Périmètre
 
@@ -81,25 +85,26 @@ Comme la sélection commencera dans Kéroul, elle ne permettra pas d’étudier 
 
 ### Éléments inclus
 
-- Un échantillon de 20 établissements ouverts au public, au total pour les trois villes.
-- Une catégorie d’établissements, ou deux si nécessaire.
-- La recherche des établissements dans les deux sources.
-- Le relevé des informations disponibles et des informations manquantes.
-- Un tableau comparatif.
-- Un court rapport présentant la méthode, les résultats et les limites.
+* Un échantillon de 20 établissements ouverts au public, au total pour les trois villes.
+* Une catégorie d’établissements, ou deux si nécessaire.
+* La recherche des établissements dans les deux sources.
+* Le relevé des informations disponibles et des informations manquantes.
+* Des scripts Python simples pour extraire et préparer les données.
+* Un tableau comparatif.
+* Un court rapport présentant la méthode, les résultats et les limites.
 
 ### Éléments exclus
 
-- Le développement d’une application Web ou mobile.
-- La création d’une interface interactive, de filtres ou d’un moteur de recherche.
-- Une étude exhaustive des établissements des trois villes.
-- Un classement des villes selon leur accessibilité.
-- Une certification de l’accessibilité des établissements.
-- Une vérification systématique sur le terrain.
-- Le calcul d’itinéraires accessibles.
-- L’analyse détaillée des trottoirs, des pentes et des parcours.
-- La modification des données d’OpenStreetMap.
-- La collecte de données personnelles.
+* Le développement d’une application Web ou mobile.
+* La création d’une interface interactive, de filtres ou d’un moteur de recherche.
+* Une étude exhaustive des établissements des trois villes.
+* Un classement des villes selon leur accessibilité.
+* Une certification de l’accessibilité des établissements.
+* Une vérification systématique sur le terrain.
+* Le calcul d’itinéraires accessibles.
+* L’analyse détaillée des trottoirs, des pentes et des parcours.
+* La modification des données d’OpenStreetMap.
+* La collecte de données personnelles.
 
 ## 6. Résultats attendus
 
@@ -107,21 +112,21 @@ Comme la sélection commencera dans Kéroul, elle ne permettra pas d’étudier 
 
 Je préparerai un tableau comprenant les informations suivantes, lorsqu’elles seront disponibles et que leur utilisation sera permise :
 
-- Le nom de l’établissement.
-- La ville, l’adresse et la catégorie.
-- La référence de l’objet OSM.
-- La valeur de l’attribut wheelchair et les renseignements utiles dans OSM.
-- La référence de la fiche Kéroul.
-- La cote et les renseignements utiles sur l’accessibilité dans Kéroul.
-- Les dates de collecte et les autres dates disponibles.
-- Le résultat de la comparaison.
-- Une courte observation justifiant ce résultat.
+* Le nom de l’établissement.
+* La ville, l’adresse et la catégorie.
+* La référence de l’objet OSM.
+* La valeur de l’attribut `wheelchair` et les renseignements utiles dans OSM.
+* La référence de la fiche Kéroul.
+* La cote et les renseignements utiles sur l’accessibilité dans Kéroul.
+* Les dates de collecte et les autres dates disponibles.
+* Le résultat de la comparaison.
+* Une courte observation justifiant ce résultat.
 
 Je conserverai les informations des deux sources dans des colonnes séparées.
 
 ### Identification des établissements
 
-Avant de comparer les informations, je vérifierai qu’elles concernent le même établissement à partir du nom, de l’adresse et de la localisation.
+Avant de comparer les informations, je vérifierai qu’elles concernent le même établissement à partir du nom, de l’adresse et de la localisation. Les scripts Python pourront proposer des correspondances, mais je les vérifierai manuellement.
 
 Si une correspondance reste incertaine, je le signalerai et je ne la traiterai pas comme une correspondance confirmée.
 
@@ -154,28 +159,32 @@ En cas de différence, je présenterai les informations des deux sources sans d�
 1. Consulter les conditions d’utilisation des sources.
 2. Définir les secteurs et les catégories.
 3. Préciser les critères de sélection et constituer l’échantillon de 20 établissements.
-4. Rechercher et relever les informations.
-5. Remplir le tableau comparatif selon les règles définies.
-6. Vérifier le tableau et les références.
-7. Rédiger une synthèse des résultats et des limites.
+4. Rechercher et relever les informations dans OSM et Kéroul.
+5. Préparer les données avec des scripts Python simples et vérifier manuellement les correspondances.
+6. Remplir le tableau comparatif selon les règles définies.
+7. Vérifier le tableau et les références.
+8. Rédiger une synthèse des résultats et des limites.
 
 ### Outils envisagés
 
-J’utiliserai principalement un tableur, comme Excel ou LibreOffice Calc, pour organiser les informations et préparer les tableaux.
+J’utiliserai Python (avec la bibliothèque pandas) pour des scripts simples : exécuter les requêtes Overpass, nettoyer les données et proposer des correspondances entre établissements. Je vérifierai manuellement ces correspondances.
+
+J’utiliserai un tableur, comme Excel ou LibreOffice Calc, pour organiser les informations et préparer les tableaux.
 
 J’utiliserai GitHub pour conserver la documentation du projet et les fichiers dont la publication est autorisée.
 
-Le projet ne nécessitera pas de développement d’application ni de programmation complexe.
+Le projet ne nécessitera ni développement d’application ni programmation complexe : les scripts resteront courts et simples.
 
 ### Livrables
 
 À la fin du projet, je fournirai :
 
-- Un tableau présentant les résultats de la comparaison des 20 établissements, dans les limites des droits de redistribution.
-- Une liste des sources et des dates de collecte.
-- Les requêtes OSM utilisées, si je réalise une extraction.
-- Un court rapport présentant la sélection de l’échantillon, la méthode, les résultats et les limites.
-- Un fichier README présentant le contenu du dépôt GitHub.
+* Un tableau présentant les résultats de la comparaison des 20 établissements, dans les limites des droits de redistribution.
+* Une liste des sources et des dates de collecte.
+* Les requêtes OSM utilisées, si je réalise une extraction.
+* Les scripts Python utilisés, dans les limites des droits de redistribution.
+* Un court rapport présentant la sélection de l’échantillon, la méthode, les résultats et les limites.
+* Un fichier README présentant le contenu du dépôt GitHub.
 
 Je pourrai ajouter une carte fixe de localisation si elle facilite la présentation. Elle ne sera pas un livrable indispensable, sous réserve des attentes de l’enseignant.
 
@@ -185,12 +194,13 @@ Je pourrai présenter quelques nombres simples, comme le nombre de cas comparabl
 
 Je vérifierai :
 
-- Que l’échantillon contient 20 établissements distincts dans les secteurs retenus.
-- Que les informations relevées correspondent aux bons établissements.
-- Que les valeurs originales et les références ont été correctement notées.
-- Que les règles de comparaison sont appliquées de manière cohérente.
-- Que les informations absentes et les cas incertains sont signalés.
-- Que les conclusions correspondent aux observations du tableau.
+* Que l’échantillon contient 20 établissements distincts dans les secteurs retenus.
+* Que les informations relevées correspondent aux bons établissements.
+* Que les valeurs originales et les références ont été correctement notées.
+* Que les scripts ne transforment pas une information manquante en valeur négative et ne comptent pas deux fois le même établissement.
+* Que les règles de comparaison sont appliquées de manière cohérente.
+* Que les informations absentes et les cas incertains sont signalés.
+* Que les conclusions correspondent aux observations du tableau.
 
 Cette vérification concernera la qualité du relevé et de la comparaison. Elle ne constituera pas une vérification sur le terrain de l’accessibilité réelle.
 
@@ -206,17 +216,17 @@ Si les conditions ne permettent pas l’utilisation prévue des informations, je
 
 ### Autres contraintes
 
-- Mon temps est limité et je souhaite conserver une méthode simple.
-- Les informations peuvent être absentes, imprécises ou anciennes.
-- Les classifications des deux sources peuvent être difficiles à comparer.
-- Certains établissements peuvent ne pas être retrouvés avec certitude dans OSM.
-- Le choix de partir de Kéroul influencera les résultats.
-- Les résultats ne pourront pas être généralisés à tous les établissements des trois villes.
-- Je ne pourrai pas garantir les conditions réelles d’accès au moment d’une visite.
+* Mon temps est limité, je suis débutante en programmation et je souhaite conserver une méthode simple.
+* Les informations peuvent être absentes, imprécises ou anciennes.
+* Les classifications des deux sources peuvent être difficiles à comparer.
+* Certains établissements peuvent ne pas être retrouvés avec certitude dans OSM.
+* Le choix de partir de Kéroul influencera les résultats.
+* Les résultats ne pourront pas être généralisés à tous les établissements des trois villes.
+* Je ne pourrai pas garantir les conditions réelles d’accès au moment d’une visite.
 
 ### Travail préliminaire déjà réalisé
 
-Lors d’une première exploration, j’ai compté dans OSM les éléments portant l’attribut wheelchair dans quatre villes, à l’aide de la même requête Overpass appliquée à la ville entière :
+Lors d’une première exploration, j’ai compté dans OSM les éléments portant l’attribut `wheelchair` dans quatre villes, à l’aide de la même requête Overpass appliquée à la ville entière :
 
 | Ville | Nodes | Ways | Relations | Total |
 |---|---:|---:|---:|---:|
@@ -233,15 +243,15 @@ Drummondville ne comptait que 12 éléments portant cet attribut dans cette extr
 
 Cette exploration ne constitue pas l’échantillon de la présente étude.
 
-Je conserverai la requête et la date d’extraction, et je préparerai une collecte adaptée aux secteurs et aux catégories retenus. Lors de la recherche des établissements dans OSM, je n’imposerai pas la présence de l’attribut wheelchair.
+Je conserverai la requête et la date d’extraction, et je préparerai une collecte adaptée aux secteurs et aux catégories retenus. Lors de la recherche des établissements dans OSM, je n’imposerai pas la présence de l’attribut `wheelchair`.
 
 ### Points à confirmer avec l’enseignant
 
-- Le choix de Québec comme troisième ville.
-- Les limites des trois secteurs.
-- La catégorie, ou les deux catégories, à retenir.
-- Les critères de sélection et la répartition des 20 établissements.
-- La réalisation du projet sous la forme d’un tableau comparatif et d’un court rapport, sans développement d’application.
-- La nécessité éventuelle d’une carte fixe pour répondre aux attentes géographiques du cours.
+* Le choix de Québec comme troisième ville.
+* Les limites des trois secteurs.
+* La catégorie, ou les deux catégories, à retenir.
+* Les critères de sélection et la répartition des 20 établissements.
+* La réalisation du projet sous la forme d’un tableau comparatif et d’un court rapport, sans développement d’application, avec des scripts Python simples pour préparer les données.
+* La nécessité éventuelle d’une carte fixe pour répondre aux attentes géographiques du cours.
 
 Ma priorité sera de réaliser une étude comparative simple, claire et limitée à 20 établissements, en respectant les conditions d’utilisation des sources et sans développer d’application.
