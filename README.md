@@ -30,7 +30,7 @@ Quelles sont les ressemblances, les différences et les informations manquantes 
 ### Territoire et période étudiés
 
 - Centres-villes de Sherbrooke, Trois-Rivières et Québec.
-- Les limites précises des secteurs étudiés seront précisées après l’exploration des données.
+- Les limites précises des secteurs étudiés seront définies après l’exploration des données.
 - Les données correspondent à celles disponibles au moment de l’extraction.
 - Les dates d’extraction OSM et de consultation des fiches Kéroul sont conservées.
 - Aucune analyse historique ni mise à jour en temps réel n’est prévue.
@@ -54,17 +54,18 @@ Quelles sont les ressemblances, les différences et les informations manquantes 
 
 ## Équipe
 
-- **Auteure :** Chelali Kamelia  
-- **Contact :** chek1521@usherbrooke.ca  
+- **Auteure :** Chelali Kamelia
+- **Contact :** chek1521@usherbrooke.ca
 
 ## Bien démarrer
 
-- Clarifier le projet dans la définition du projet : besoin, question, objectifs et périmètre.
-- Inventorier les données dans l’analyse des données : sources, formats, dates, qualité et conditions d’utilisation.
-- Décrire l’approche dans la conception de la solution : sélection des établissements, règles de comparaison et vérifications.
-- Préparer l’environnement : Python, tableur et requêtes Overpass, avec documentation des étapes.
-- Avancer par petites étapes : vérifier les données et les résultats à chaque étape, puis consigner les décisions et les prochaines actions dans le journal du projet.
-- Ne pas supposer que les informations de deux sources sont comparables parce qu’elles portent sur le même établissement : vérifier la caractéristique décrite, la date et la signification de chaque valeur avant de les comparer.
+1. **Clarifier le projet** dans [la définition du projet](docs/project-definition.md) : besoin, question, objectifs et périmètre.
+2. **Inventorier les données** dans [l’analyse des données](docs/data-assessment.md) : sources, formats, dates, qualité et conditions d’utilisation.
+3. **Décrire l’approche** dans [la conception de la solution](docs/solution-design.md) : sélection des établissements, règles de comparaison et vérifications.
+4. **Préparer l’environnement** : Python, tableur et requêtes Overpass, avec documentation des étapes.
+5. **Avancer par petites étapes** : vérifier les données et les résultats à chaque étape, puis consigner les décisions et les prochaines actions dans [le journal du projet](docs/project-journal.md).
+
+Ne pas supposer que les informations de deux sources sont comparables parce qu’elles portent sur le même établissement : vérifier la caractéristique décrite, la date et la signification de chaque valeur avant de les comparer.
 
 ## Méthode
 
@@ -117,13 +118,13 @@ Drummondville comptant très peu d’éléments, Québec est proposée comme tro
 
 ### Exemple repéré dans OSM
 
-- **Établissement :** Dépanneur Denault  
-- **Lien OSM :** [Dépanneur Denault](https://www.openstreetmap.org/node/2377034296)  
-- **Identifiant OSM :** node 2377034296  
-- **Catégorie :** `shop=convenience`  
-- **Adresse :** 1688, rue Denault  
-- **Attribut d’accessibilité :** `wheelchair=yes`  
-- **Date de consultation :** 18 novembre 2026  
+- **Établissement :** Dépanneur Denault
+- **Lien OSM :** [Dépanneur Denault](https://www.openstreetmap.org/node/2377034296)
+- **Identifiant OSM :** node 2377034296
+- **Catégorie :** `shop=convenience`
+- **Adresse :** 1688, rue Denault
+- **Attribut d’accessibilité :** `wheelchair=yes`
+- **Date de consultation :** 18 novembre 2026
 
 ## Données et reproductibilité
 
@@ -212,11 +213,10 @@ Les décisions structurantes sont ajoutées au journal du projet avec leur statu
 
 ## Documentation du projet
 
-- Définition du projet
-- Analyse des données
-- Conception de la solution
-- Journal du projet
-- Références et remerciements
+- [Définition du projet](docs/project-definition.md)
+- [Analyse des données](docs/data-assessment.md)
+- [Conception de la solution](docs/solution-design.md)
+- [Journal du projet](docs/project-journal.md)
 
 ## Validation des développements
 
@@ -226,8 +226,5 @@ Une tâche ou une milestone ne passe au statut **Terminé** qu’après cette co
 
 ## Références et remerciements
 
-- **OpenStreetMap :** Données © contributeurs OpenStreetMap, disponibles sous la licence Open Database License (ODbL).  
-  https://www.openstreetmap.org/copyright
-
-- **Kéroul :** fiches consultées, avec dates de consultation à compléter.  
-  https://www.keroul.qc.ca/
+- **OpenStreetMap :** Données © contributeurs OpenStreetMap, disponibles sous la licence Open Database License (ODbL). https://www.openstreetmap.org/copyright
+- **Kéroul :** fiches consultées, avec dates de consultation à compléter. https://www.keroul.qc.ca/
