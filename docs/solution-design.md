@@ -12,7 +12,7 @@
 | Données préparées et scripts Python simples | Scripts dans `src/`, données préparées dans `data/processed/` (non versionnées) | Préparer les données tout en vérifiant manuellement les correspondances |
 | Tableau comparatif | Une ligne par établissement, colonnes séparées pour OSM et Kéroul, résultat de la comparaison et observation ; tableur (.xlsx ou .csv) | Organiser les informations des deux sources dans un tableau comparatif |
 | Liste des sources et des dates de collecte | Tableau ou section du rapport | Garantir la traçabilité des informations |
-| Court rapport | Document décrivant la sélection de l’échantillon, la méthode, les résultats et les limites ; format à préciser (Word ou PDF) | Présenter les ressemblances, les différences et les informations manquantes |
+| Court rapport | Document décrivant la sélection de l’échantillon, la méthode, les résultats et les limites ; format à (Word ou PDF) | Présenter les ressemblances, les différences et les informations manquantes |
 | Carte fixe de localisation (facultatif) | Image ou PDF ; à confirmer avec l’enseignant | Faciliter la présentation, sans être indispensable |
 
 ## 2. Flux de traitement
