@@ -1,153 +1,233 @@
-# [Titre du projet]
-
-> **À personnaliser :** remplacez les éléments entre crochets, adaptez les sections à votre projet et supprimez les consignes qui ne vous sont plus utiles.
+# Accessibilité en fauteuil roulant : comparaison entre OpenStreetMap et Kéroul
 
 ## Présentation
 
-Ce projet porte sur **[sujet ou territoire étudié]**. Il vise à **[objectif principal]**, en s’appuyant sur **[principales données ou méthodes]**, afin de **[résultat ou utilité attendue]**.
+Ce projet porte sur l’information d’accessibilité en fauteuil roulant des établissements situés dans les centres-villes de Sherbrooke, Trois-Rivières et Québec.
 
-### Problématique
+Il vise à comparer les informations publiées dans **OpenStreetMap (OSM)** et dans **Kéroul** pour un échantillon de 20 établissements. L’analyse repose sur :
 
-[Formulez en une ou deux phrases la question à laquelle le projet cherche à répondre.]
+- Une extraction des données OSM à l’aide de requêtes Overpass, exécutées et documentées avec Python.
+- La consultation des fiches Kéroul.
+- La préparation des données avec Python.
+- La constitution d’un tableau comparatif.
+- La rédaction d’un court rapport présentant les ressemblances, les différences et les informations manquantes.
 
-### Objectifs
+## Problématique
 
-- [Objectif 1]
-- [Objectif 2]
-- [Objectif 3, si nécessaire]
+Quelles sont les ressemblances, les différences et les informations manquantes sur l’accessibilité en fauteuil roulant de 20 établissements des centres-villes de Sherbrooke, Trois-Rivières et Québec entre OpenStreetMap et Kéroul ?
 
-### Périmètre et limites
+## Objectifs
 
-- **Territoire et période étudiés :** [à préciser]
-- **Résultats attendus :** [cartes, indicateurs, analyse, outil, etc.]
-- **Limites connues :** [données manquantes, échelle, hypothèses ou autres limites]
+- Sélectionner 20 établissements selon des critères clairement décrits.
+- Extraire les informations d’accessibilité disponibles dans OpenStreetMap à l’aide de requêtes Overpass documentées.
+- Consulter les fiches Kéroul et relever les informations d’accessibilité disponibles.
+- Préparer les données OSM et Kéroul à l’aide de scripts Python, tout en vérifiant manuellement les correspondances entre établissements.
+- Organiser les informations des deux sources dans un tableau comparatif, en conservant les données de chaque source dans des colonnes séparées.
+- Présenter les principales ressemblances, différences et informations manquantes dans un court rapport.
+
+## Périmètre et limites
+
+### Territoire et période étudiés
+
+- Centres-villes de Sherbrooke, Trois-Rivières et Québec.
+- Les limites précises des secteurs étudiés seront précisées après l’exploration des données.
+- Les données correspondent à celles disponibles au moment de l’extraction.
+- Les dates d’extraction OSM et de consultation des fiches Kéroul sont conservées.
+- Aucune analyse historique ni mise à jour en temps réel n’est prévue.
+
+### Résultats attendus
+
+- Un tableau comparatif de 20 établissements.
+- Une liste des sources et des dates de collecte.
+- Les requêtes OSM utilisées.
+- Les fichiers de données préparés.
+- Un court rapport comprenant la méthode, les résultats et les limites.
+
+### Limites connues
+
+- Les résultats ne constituent pas une certification de l’accessibilité réelle des établissements.
+- L’échantillon n’est pas représentatif de tous les établissements des trois villes.
+- Le choix de partir de Kéroul influence les résultats.
+- Les classifications des deux sources peuvent être difficiles à comparer.
+- Certains établissements peuvent ne pas être retrouvés avec certitude dans OSM.
+- Les informations peuvent être absentes, imprécises ou anciennes.
 
 ## Équipe
 
-Choisissez la section qui convient et supprimez l’autre.
-
-### Projet individuel
-
-- **Auteur ou autrice :** [nom]
-- **Contact :** [facultatif]
-
-### Projet en équipe
-
-| Membre | Rôle ou responsabilités |
-| --- | --- |
-| [Nom] | [Responsabilités principales] |
-| [Nom] | [Responsabilités principales] |
-
-Répartissez le travail et convenez d’un mode de communication. Les responsabilités peuvent évoluer ; gardez cette section à jour.
+- **Auteure :** Chelali Kamelia  
+- **Contact :** chek1521@usherbrooke.ca  
 
 ## Bien démarrer
 
-1. **Clarifiez le projet** dans [la définition du projet](docs/project-definition.md) : besoin, question, objectifs et périmètre.
-2. **Inventoriez les données** dans [l’analyse des données](docs/data-assessment.md) : sources, formats, dates, qualité, unités et système de coordonnées de référence (CRS).
-3. **Décrivez l’approche** dans [la conception de la solution](docs/solution-design.md) : traitements, résultats attendus et tests.
-4. **Préparez l’environnement** : choisissez les outils nécessaires au projet et documentez leur installation ainsi que les commandes pour exécuter le travail.
-5. **Avancez par petites étapes** : vérifiez les données et les résultats à chaque étape, puis consignez les décisions et les prochaines actions dans [le journal du projet](docs/project-journal.md).
+- Clarifier le projet dans la définition du projet : besoin, question, objectifs et périmètre.
+- Inventorier les données dans l’analyse des données : sources, formats, dates, qualité et conditions d’utilisation.
+- Décrire l’approche dans la conception de la solution : sélection des établissements, règles de comparaison et vérifications.
+- Préparer l’environnement : Python, tableur et requêtes Overpass, avec documentation des étapes.
+- Avancer par petites étapes : vérifier les données et les résultats à chaque étape, puis consigner les décisions et les prochaines actions dans le journal du projet.
+- Ne pas supposer que les informations de deux sources sont comparables parce qu’elles portent sur le même établissement : vérifier la caractéristique décrite, la date et la signification de chaque valeur avant de les comparer.
 
-Ne supposez pas que les données sont compatibles parce qu’elles s’ouvrent : vérifiez notamment leur CRS, leur emprise, leurs unités et leurs limites avant de les analyser.
+## Méthode
 
-### Validation des développements
+1. Consulter les conditions d’utilisation des sources.
+2. Définir les secteurs et les catégories d’établissements.
+3. Préciser les critères de sélection et constituer l’échantillon.
+4. Rechercher et relever les informations dans OSM et Kéroul.
+5. Préparer les données avec des scripts Python et vérifier manuellement les correspondances entre établissements.
+6. Remplir le tableau comparatif selon les règles définies.
+7. Vérifier le tableau et les références.
+8. Rédiger une synthèse des résultats et des limites.
 
-Après chaque exécution de tests, l’assistant IA présente les résultats et demande au développeur de les valider, soit en consultant le rapport, soit en effectuant une vérification manuelle. Une tâche ou une milestone ne passe à `Terminé` qu’après cette confirmation. Si les tests automatisés ne sont pas disponibles, l’assistant propose des étapes de test manuel et attend le retour du développeur.
+La répartition proposée de l’échantillon est la suivante, sous réserve de confirmation :
+
+| Ville | Nombre d’établissements |
+|---|---:|
+| Sherbrooke | 7 |
+| Trois-Rivières | 7 |
+| Québec | 6 |
+| **Total** | **20** |
+
+## Règles de comparaison
+
+| Résultat | Règle |
+|---|---|
+| Informations semblables | Même caractéristique et situation compatible |
+| Informations différentes | Même caractéristique, mais situations contradictoires |
+| Comparaison non possible | Signification insuffisamment proche ou information trop imprécise |
+| Information non renseignée | Établissement retrouvé, mais information absente |
+| Établissement non retrouvé | Établissement non identifié avec certitude |
+
+L’absence d’information n’est jamais interprétée comme une absence d’accessibilité. Une valeur OSM n’est pas automatiquement équivalente à une cote Kéroul. En cas de différence, aucune source n’est présumée correcte.
+
+## Travail préliminaire
+
+Un comptage des éléments OSM portant l’attribut `wheelchair` a été réalisé avec une même requête Overpass appliquée à chaque ville entière.
+
+| Ville | Nodes | Ways | Relations | Total |
+|---|---:|---:|---:|---:|
+| Sherbrooke | 99 | 59 | 3 | 161 |
+| Trois-Rivières | 65 | 33 | 1 | 99 |
+| Québec | 362 | 361 | 3 | 726 |
+| Drummondville | 5 | 7 | 0 | 12 |
+
+Ces nombres représentent des éléments OSM, et non des établissements distincts. Ils peuvent inclure des doublons entre nodes et ways, des entrées ou d’autres objets.
+
+Ces résultats portent sur les villes entières et non sur les centres-villes. Les écarts peuvent refléter la fréquence à laquelle l’attribut `wheelchair` est renseigné dans OSM. Ils ne permettent donc pas de comparer l’accessibilité des villes.
+
+Drummondville comptant très peu d’éléments, Québec est proposée comme troisième ville, sous réserve de l’avis de l’enseignant et de la disponibilité des fiches Kéroul.
+
+### Exemple repéré dans OSM
+
+- **Établissement :** Dépanneur Denault  
+- **Lien OSM :** [Dépanneur Denault](https://www.openstreetmap.org/node/2377034296)  
+- **Identifiant OSM :** node 2377034296  
+- **Catégorie :** `shop=convenience`  
+- **Adresse :** 1688, rue Denault  
+- **Attribut d’accessibilité :** `wheelchair=yes`  
+- **Date de consultation :** 18 novembre 2026  
 
 ## Données et reproductibilité
 
-- Le `.gitignore` exclut le contenu de `data/` ; seuls les fichiers `.gitkeep` des répertoires `raw/`, `processed/` et `outputs/` préservent la structure dans Git. Ne forcez pas l’ajout de données au dépôt.
-- Ne commitez aucun jeu de données, même s’il est petit. Documentez plutôt sa provenance, sa licence et les étapes permettant de l’obtenir. L’assistant IA doit refuser d’aider à committer des données et peut aider à préparer cette documentation ou un procédé de récupération.
-- Ne commitez jamais de secrets : mots de passe, jetons, clés privées ou fichiers de configuration contenant des identifiants. Le `.gitignore` exclut notamment les `.env`, fichiers `credentials.*` et `secrets.*`, ainsi que les clés et certificats privés. Un `.env.example` doit contenir uniquement des valeurs fictives ou vides ; l’assistant IA doit vérifier le contenu des fichiers avant un commit.
-- Documentez la provenance, la date, la licence et les limites de chaque source de données.
-- Ne versionnez pas de données confidentielles, personnelles ou dont la redistribution n’est pas autorisée.
-- Évitez d’ajouter au dépôt de gros fichiers reproductibles ou téléchargeables ; expliquez plutôt où les obtenir et comment les préparer.
-- Conservez les données originales sans les modifier. Placez les données préparées et les résultats dans les répertoires correspondants.
-- Notez les versions des outils et les étapes nécessaires pour reproduire les résultats.
+- Le fichier `.gitignore` exclut le contenu du dossier `data/`.
+- Seuls les fichiers `.gitkeep` des répertoires `raw/`, `processed/` et `outputs/` préservent la structure du dépôt dans Git.
+- Ne pas forcer l’ajout de données au dépôt.
+- Ne committer aucun jeu de données, même s’il est petit.
+- Documenter plutôt la provenance, la licence et les étapes permettant d’obtenir les données : requêtes Overpass, date d’extraction et dates de consultation des fiches Kéroul.
+- Ne jamais committer de secrets : mots de passe, jetons, clés privées ou fichiers de configuration contenant des identifiants.
+- Ne publier que les informations dont la redistribution est autorisée.
+- Les informations Kéroul ne sont utilisées et publiées que si leurs conditions d’utilisation le permettent.
+- Conserver les données originales sans les modifier.
+- Placer les données préparées et les résultats dans les répertoires correspondants.
+- Conserver les informations des deux sources dans des colonnes séparées.
+- Noter les versions des outils et les étapes nécessaires pour reproduire les résultats.
 
 ## Travail avec Git
 
-### Pour tous les projets
+Au début de chaque séance de travail, récupérer les changements du dépôt distant avec :
 
-- Au début de chaque séance de travail, récupérez les changements du dépôt distant avec `git pull --ff-only`. Si vous avez des modifications locales non enregistrées ou si Git signale un conflit, sauvegardez votre travail et résolvez la situation avant de poursuivre ; ne l’écrasez pas.
-- Après validation des changements, publiez-les dans le dépôt distant avec des commits structurés : un changement cohérent par commit et un message concis, par exemple `docs: préciser le démarrage` ou `feat: suivre les décisions`.
-- L’assistant IA peut aider à vérifier l’état Git, préparer les messages et exécuter les commandes si le dépôt le permet et si vous l’autorisez.
-- Ne remplacez pas le travail d’une autre personne sans en discuter.
-- Gardez les décisions sur les données, le CRS, les unités et les méthodes documentées.
+```bash
+git pull --ff-only
+```
 
-### En équipe
+Si des modifications locales non enregistrées existent ou si Git signale un conflit, sauvegarder le travail et résoudre la situation avant de poursuivre.
 
-- Décidez ensemble de la répartition des tâches et de la façon de signaler les blocages.
-- Si vous connaissez les branches Git, utilisez une branche par tâche et faites relire les changements avant de les intégrer à la branche principale.
-- Évitez de modifier simultanément les mêmes fichiers ; prévenez l’équipe si un fichier partagé doit changer.
-- En cas de conflit, comparez les changements et convenez de la version à conserver au lieu de choisir au hasard.
+Utiliser des commits comme points de sauvegarde. Un commit devrait contenir un changement cohérent et être accompagné d’un message concis.
 
-### En projet individuel
+Exemple :
 
-Utilisez aussi des commits comme points de sauvegarde et notez les décisions importantes. Cela facilite le suivi et le retour à une version antérieure.
+```bash
+git commit -m "docs: compléter la définition du projet"
+```
+
+L’assistant IA peut aider à vérifier l’état Git, préparer les messages et exécuter les commandes si le dépôt le permet et si l’autorisation est donnée.
 
 ## Structure du dépôt
-
-Adaptez cette structure si le projet le nécessite.
 
 ```text
 .
 ├── data/
-│   ├── raw/         # Données sources (non modifiées)
+│   ├── raw/         # Extractions brutes (non modifiées)
 │   ├── processed/   # Données préparées
-│   └── outputs/     # Résultats produits
+│   └── outputs/     # Résultats produits (tableau comparatif)
 ├── docs/            # Cadrage, données, conception et journal
-├── src/             # Code source
-├── tests/           # Tests
-└── dashboard/       # Page HTML et données du tableau de bord
+├── src/             # Code éventuel (requêtes, scripts)
+├── tests/           # Tests éventuels
+└── dashboard/       # Tableau de bord de suivi du projet
     ├── index.html
     └── dashboard-data.json
 ```
 
-## Afficher le tableau de bord
+## Suivi du projet
 
-La page charge automatiquement `dashboard-data.json`. Pour l’afficher dans un navigateur :
+Le dossier `dashboard/` sert à suivre l’avancement du projet : milestones, tâches et décisions.
 
-1. Installez l’extension **Live Server** dans VS Code, si nécessaire.
-2. Ouvrez `dashboard/index.html`, puis cliquez sur **Go Live** dans la barre d’état ou choisissez **Open with Live Server** dans le menu contextuel.
-3. La page s’ouvre dans votre navigateur. Vous pouvez aussi ouvrir l’adresse locale fournie par Live Server dans le navigateur intégré de VS Code, si disponible.
+Pour l’afficher :
 
-Les milestones qui contiennent des sous-étapes se replient et se déplient en cliquant sur leur titre. Survolez leur nom pour afficher l’indication « Cliquer pour voir les sous-étapes ». Un seul milestone peut être ouvert à la fois.
+1. Ouvrir `dashboard/index.html`.
+2. Utiliser l’extension **Live Server** de VS Code.
+3. Cliquer sur **Go Live**.
 
-## Identifiants de suivi
+Utiliser des identifiants stables :
 
-Utilisez des identifiants stables dans le journal et le tableau de bord : `M-01` pour une milestone, `T-001` pour une tâche et `D-001` pour une décision. Attribuez les numéros dans l’ordre, ne les réutilisez pas et conservez-les si le libellé ou le statut change.
+- `M-01` pour une milestone.
+- `T-001` pour une tâche.
+- `D-001` pour une décision.
 
-Les sous-étapes du cadrage reprennent les rubriques des documents de définition, d’analyse des données et de conception. Les autres milestones contiennent des sous-étapes génériques à adapter. Modifiez `dashboard/dashboard-data.json` pour ajuster chaque statut (`À faire`, `En cours`, `Terminé`), ainsi que la phase et la progression globale.
+Ne pas réutiliser les identifiants. Modifier `dashboard/dashboard-data.json` pour ajuster les statuts : **À faire**, **En cours** ou **Terminé**.
 
-Les décisions à suivre sont les choix qui ont un impact structurant sur l’architecture de la solution, les formats de données ou le flux de traitement ; les petits choix opérationnels n’ont pas besoin d’être listés. Utilisez le statut `Confirmée`, `En attente`, `Reportée` ou `Suspendue`. Le tableau sépare les décisions confirmées des points à suivre ; les décisions ouvertes ne sont pas présentées comme des choix pris. Le tableau de bord contient quatre décisions marquées `EXEMPLE FICTIF` pour illustrer les statuts : supprimez-les ou remplacez-les avant de l’utiliser pour un projet réel.
+Supprimer les quatre décisions marquées **EXEMPLE FICTIF** avant d’utiliser le tableau de bord.
 
-```json
-{
-  "id": "D-001",
-  "date": "AAAA-MM-JJ",
-  "decision": "[Décision confirmée]",
-  "status": "Confirmée",
-  "reason": "[Raison de la décision]"
-}
-```
+Les décisions structurantes sont ajoutées au journal du projet avec leur statut :
 
-Ajoutez les décisions confirmées et les points structurants à suivre au journal, en distinguant clairement leur statut. Laissez `decisions` vide si le projet n’a encore aucun de ces éléments.
+- Confirmée
+- En attente
+- Reportée
+- Suspendue
 
 ## Outils et exécution
 
-- **Langage ou environnement :** [à préciser]
-- **Bibliothèques et logiciels :** [à préciser, seulement ceux réellement utilisés]
-- **Installation :** [ajouter les étapes ou commandes nécessaires]
-- **Exécution :** [indiquer les commandes ou étapes pour reproduire le traitement]
+- **Langage ou environnement :** Python, pour l’extraction OSM, le nettoyage des données, l’aide à l’appariement des établissements et le calcul de nombres simples.
+- **Bibliothèques et logiciels :** Overpass Turbo, Python, pandas, tableur (Excel ou LibreOffice Calc), navigateur Web, Git et GitHub.
+- **Installation :** installer Python et les bibliothèques nécessaires, puis documenter leurs versions.
+- **Exécution :** exécuter les requêtes OSM documentées, lancer les scripts de préparation, relever les fiches Kéroul, vérifier les correspondances, puis produire le tableau comparatif.
 
 ## Documentation du projet
 
-- [Définition du projet](docs/project-definition.md)
-- [Analyse des données](docs/data-assessment.md)
-- [Conception de la solution](docs/solution-design.md)
-- [Journal du projet](docs/project-journal.md)
+- Définition du projet
+- Analyse des données
+- Conception de la solution
+- Journal du projet
+- Références et remerciements
+
+## Validation des développements
+
+Après chaque exécution de tests ou de vérifications, l’assistant IA présente les résultats et demande au développeur de les valider, soit en consultant le rapport, soit en effectuant une vérification manuelle.
+
+Une tâche ou une milestone ne passe au statut **Terminé** qu’après cette confirmation.
 
 ## Références et remerciements
 
-[Ajoutez les sources de données, références méthodologiques, licences et contributions externes pertinentes.]
+- **OpenStreetMap :** Données © contributeurs OpenStreetMap, disponibles sous la licence Open Database License (ODbL).  
+  https://www.openstreetmap.org/copyright
+
+- **Kéroul :** fiches consultées, avec dates de consultation à compléter.  
+  https://www.keroul.qc.ca/
