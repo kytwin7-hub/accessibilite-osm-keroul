@@ -1,39 +1,41 @@
 # Analyse des données
 
-Remplacez les indications entre crochets par les informations connues. Si un élément n’a pas encore été vérifié, indiquez-le.
-
 ## 1. Sources des données
 
 *But : identifier les données utilisées et leur provenance.*
 
-Ajoutez une ligne par jeu de données. Inscrivez « à vérifier » si une information est inconnue.
-
 | Jeu de données | Source ou lien | Format | Date des données | Licence ou conditions |
 | --- | --- | --- | --- | --- |
-| [Nom] | [Organisme ou URL] | [Format] | [Date ou période] | [Licence ou « à vérifier »] |
+| Établissements OpenStreetMap des trois centres-villes | OpenStreetMap, extraction par l'API Overpass (requêtes documentées dans `src/`) | JSON (réponses Overpass), CSV (résumés préparés) | Extraction du 2026-12-06 ; comptage initial revérifié le 2026-12-06 | Données © contributeurs OpenStreetMap, Open Database License (ODbL) |
+| Fiches d'établissements Kéroul | Kéroul, répertoire en ligne : https://www.keroul.qc.ca/fr/voyage/etablissement | Pages Web consultées une à une, relevées en CSV | Fiches consultées le 2026-12-06 ; années d'évaluation des fiches : 2009 à 2026 | Aucune licence ouverte trouvée : citation académique limitée aux fiches consultées (nom, cote, année d'évaluation, dates), sans redistribution de la base |
 
 ## 2. Description et adéquation
 
 *But : résumer ce que contiennent les données et leur pertinence pour le projet.*
 
-Complétez une ligne par jeu de données.
-
 | Jeu de données | Contenu et variables utiles | Couverture géographique et temporelle | Pertinence pour les objectifs |
 | --- | --- | --- | --- |
-| [Nom] | [Champs ou informations pertinentes] | [Territoire et période couverts] | [Ce que les données permettent ou ne permettent pas d’étudier] |
+| Établissements OpenStreetMap des trois centres-villes | Établissements nommés des secteurs (clés `amenity`, `shop`, `tourism`, `leisure`, `office`) : nom, catégorie, adresse, identifiant OSM, attribut `wheelchair` (`yes`, `limited`, `no`, `designated`) quand il est renseigné. Comptages par ville entière : Sherbrooke 162, Trois-Rivières 121, Québec 730, Drummondville 14 éléments avec l'attribut (revérifiés le 2026-12-06). Extraction des centres-villes : 1 336 établissements nommés, dont 94 avec attribut `wheelchair` (environ 7 % : Sherbrooke 9/358, Trois-Rivières 12/237, Québec 73/741). | Centres-villes de Sherbrooke, Trois-Rivières et Québec, délimités par des boîtes englobantes confirmées le 2026-12-06 (décision D-003). Données disponibles au moment de l'extraction du 2026-12-06 ; OSM évolue continuellement. | Permet de mesurer ce qu'OSM dit (et ne dit pas) sur l'accessibilité : la proportion d'établissements avec attribut, mesurée sur l'ensemble des établissements extraits, documente la rareté de l'information. Ne permet pas de certifier l'accessibilité réelle : l'attribut est renseigné par les contributeurs, sans évaluation systématique sur le terrain. |
+| Fiches d'établissements Kéroul | Cote d'accessibilité (« Accessible », « Partiellement accessible », « Non accessible »), année d'évaluation (« Établissement évalué en … »), sections mesurées (entrée, stationnement, toilettes, etc.), adresse et coordonnées. Répertoire de 4 103 établissements ; résultats par ville (texte + filtre région, 2026-12-06) : Sherbrooke 54, Trois-Rivières 46, Québec 232 fiches. | Établissements touristiques et culturels évalués au Québec ; les trois centres-villes étudiés. Fiches consultées le 2026-12-06 ; années d'évaluation de l'échantillon : 2009 à 2026 (une fiche de 2009, Hôtel Gouverneur ; une fiche sans année indiquée, Maison de la culture). | Donne, pour chaque établissement de l'échantillon, une cote d'évaluation datée et des sections mesurées : c'est la référence d'évaluation à laquelle l'information OSM est comparée. Ne couvre que les établissements touristiques et culturels évalués ; une cote ancienne peut ne plus décrire l'établissement d'aujourd'hui. |
+
+L'échantillon final de 20 établissements a été constitué le 2026-12-06 à partir des fiches Kéroul des trois secteurs. Mon premier échantillon (répartition 7/7/6) comptait 17 établissements présents dans OSM sans attribut `wheelchair`, et 2 autres sans élément OSM nommé correspondant (Bureau d'information touristique de Trois-Rivières, Bibliothèque Gabrielle-Roy à Québec) : la comparaison ne montrait presque que des informations manquantes. J'ai donc rééquilibré l'échantillon en échantillon stratifié : 10 établissements dont l'élément OSM porte l'attribut `wheelchair` et 10 présents dans OSM sans cet attribut, les 20 étant présents dans les deux sources. Tous les établissements étiquetés plausibles des secteurs ont été vérifiés dans le répertoire Kéroul (25 vérifications) : les établissements étiquetés ayant aussi une fiche Kéroul sont rares à Sherbrooke (1) et Trois-Rivières (2), et plus nombreux à Québec (8), ce qui a conduit à réviser la répartition par ville de 7/7/6 à 6/6/8 (décision D-004 révisée, confirmée le 2026-12-06). Cette rareté — surtout à Sherbrooke, où, parmi les établissements étiquetés plausibles vérifiés, un seul est à la fois étiqueté dans OSM et évalué par Kéroul — fait partie des résultats du projet.
+
+Exemple repéré dans OSM : Dépanneur Denault, node 2377034296, `shop=convenience`, 1688, rue Denault, `wheelchair=yes`, consulté le 2026-11-18 (https://www.openstreetmap.org/node/2377034296).
 
 ## 3. Système de coordonnées et unités
 
 *But : vérifier que les données spatiales sont correctement référencées et comparables.*
 
-- **CRS de chaque couche :** [Nom ou code EPSG, ou « à vérifier »]
-- **Unités utilisées :** [Unités des coordonnées et des mesures]
-- **Compatibilité ou conversion nécessaire :** [À préciser ou « à vérifier »]
+- **CRS de chaque couche :** WGS84 (EPSG:4326) pour les données OpenStreetMap et les requêtes Overpass ; les fiches Kéroul sont relevées par adresse, sans géométrie.
+- **Unités utilisées :** degrés décimaux (latitude, longitude) pour les boîtes englobantes des secteurs ; les mesures des fiches Kéroul (largeurs de portes, pentes) sont en centimètres et en pourcentages, relevées à titre d'information dans le rapport.
+- **Compatibilité ou conversion nécessaire :** aucune conversion n'est nécessaire : les requêtes par boîte englobante sont exécutées côté serveur par Overpass, et le projet ne calcule ni géométries ni distances. L'appariement entre les sources repose sur le nom et l'adresse, avec vérification manuelle.
 
 ## 4. Qualité, limites et risques
 
-*But : noter les problèmes qui pourraient affecter l’analyse ou l’interprétation des résultats.*
+*But : noter les problèmes qui pourraient affecter l'analyse ou l'interprétation des résultats.*
 
-- **Qualité et complétude :** [Valeurs manquantes, géométries invalides, précision, etc.]
-- **Limites ou biais connus :** [À préciser]
-- **Effet possible sur les résultats :** [À préciser ou « à évaluer »]
+- **Qualité et complétude :** l'attribut `wheelchair` est renseigné pour environ 7 % seulement des établissements des centres-villes (94 sur 1 336), de façon inégale selon les villes. Un même établissement peut exister comme node et comme way dans OSM (doublons possibles), et certains éléments sont des entrées ou des bâtiments plutôt que des établissements : une requête directe de tous les éléments nommés portant l'attribut donne 115 éléments (Sherbrooke 9, Trois-Rivières 12, Québec 94), contre 94 établissements par l'extraction par catégories. Les comptages par ville entière ont évolué entre le comptage initial et la revérification du 2026-12-06 (notamment Trois-Rivières, 99 → 121, surtout des ways : 33 → 45), car les contributeurs ajoutent continuellement des informations ; la requête est restée identique. Côté Kéroul, une fiche de l'échantillon date de 2009 et une n'indique aucune année d'évaluation.
+- **Limites ou biais connus :** le choix de partir de Kéroul influence les résultats (seuls les établissements évalués par Kéroul peuvent entrer dans l'échantillon). L'échantillon est stratifié : les établissements avec attribut `wheelchair` y sont volontairement surreprésentés (10 sur 20, contre environ 7 % dans les centres-villes). Les deux sources ne classent pas l'accessibilité de la même façon : OSM utilise un attribut libre (`wheelchair=yes/limited/no`), Kéroul une cote d'évaluation mesurée sur l'ensemble de la visite ; une valeur OSM n'est pas automatiquement équivalente à une cote Kéroul.
+- **Effet possible sur les résultats :** les proportions observées dans le tableau comparatif décrivent l'échantillon, pas les trois centres-villes : les 10 « informations non renseignées » correspondent exactement à la strate sans attribut et découlent du plan d'échantillonnage ; la rareté de l'information dans OSM se mesure par les comptages d'ensemble (94/1 336). Les résultats sont donc présentés par strate et pour l'ensemble. L'absence d'information n'est jamais interprétée comme une absence d'accessibilité, et en cas de différence aucune source n'est présumée correcte. Les écarts entre sources s'expliquent surtout par une différence de granularité (accès de base dans OSM contre visite complète mesurée chez Kéroul), analysée fiche par fiche dans le rapport.
+
+Aucune donnée n'est committée dans le dépôt : le contenu de `data/` est exclu par le `.gitignore`, le tableau comparatif est régénérable avec `src/comparative_table.py`, et le fichier de travail Kéroul se reconstitue à partir de la liste des 20 établissements consignée dans le journal du projet (`docs/project-journal.md`), en recherchant chaque fiche dans le répertoire Kéroul (fiches consultées le 2026-12-06).
