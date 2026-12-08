@@ -37,7 +37,7 @@ Quelles sont les ressemblances, les différences et les informations manquantes 
 ### Résultats attendus
 
 - Un tableau comparatif de 20 établissements.
-- Une liste des sources et des dates de collecte.
+- Les sources et les dates de collecte, documentées dans l'analyse des données.
 - Les requêtes OSM utilisées.
 - Les fichiers de données préparés.
 - Un court rapport comprenant la méthode, les résultats et les limites.
@@ -145,8 +145,8 @@ Extraction des établissements nommés des trois centres-villes (2026-12-06) :
 
 - Le fichier `.gitignore` exclut le contenu du dossier `data/` (extractions brutes, données préparées et résultats produits, dont le tableau comparatif). Seuls les fichiers `.gitkeep` des répertoires `raw/`, `processed/` et `outputs/` préservent la structure du dépôt.
 - Ne pas forcer l'ajout de données au dépôt et ne committer aucun jeu de données, même petit.
-- Le tableau comparatif final n'est donc pas versionné : il est régénérable avec `src/comparative_table.py`, et ses résultats sont présentés dans le rapport (`docs/rapport.md`).
-- Les données Kéroul relevées à la main (étape 3 de l'exécution) ne sont pas versionnées non plus : le fichier `data/processed/candidats_keroul.csv` se reconstitue à partir des fiches Kéroul listées avec leurs dates de consultation dans `docs/sources.md`.
+- Le tableau comparatif final n'est donc pas versionné : il est régénérable avec `src/comparative_table.py`, et ses résultats sont présentés dans le rapport du projet.
+- Les données Kéroul relevées à la main (étape 3 de l'exécution) ne sont pas versionnées non plus : le fichier `data/processed/candidats_keroul.csv` se reconstitue à partir de la liste des 20 établissements consignée dans le journal du projet (`docs/project-journal.md`), en recherchant chaque fiche dans le répertoire Kéroul (fiches consultées le 2026-12-06).
 - Documenter la provenance, la licence et les étapes permettant d'obtenir les données : requêtes Overpass, date d'extraction et dates de consultation des fiches Kéroul.
 - Ne jamais committer de secrets : mots de passe, jetons, clés privées ou fichiers de configuration contenant des identifiants.
 - Ne publier que les informations dont la redistribution est autorisée.
@@ -202,7 +202,7 @@ Exemple :
     │   ├── raw/         # Extractions brutes (non modifiées)
     │   ├── processed/   # Données préparées
     │   └── outputs/     # Résultats produits (tableau comparatif)
-    ├── docs/            # Cadrage, données, conception, rapport et journal
+    ├── docs/            # Cadrage, données, conception et journal
     ├── src/             # Scripts Python (requêtes, appariement, tableau)
     ├── tests/           # Tests unitaires
     └── dashboard/       # Tableau de bord de suivi du projet
@@ -239,9 +239,9 @@ Les décisions structurantes sont ajoutées au journal du projet avec leur statu
 - Définition du projet (`docs/project-definition.md`)
 - Analyse des données (`docs/data-assessment.md`)
 - Conception de la solution (`docs/solution-design.md`)
-- Rapport (`docs/rapport.md`)
-- Sources et dates de consultation (`docs/sources.md`)
 - Journal du projet (`docs/project-journal.md`)
+
+Le rapport est remis séparément du dépôt, selon le format et l'échéance confirmés sur Moodle.
 
 ## Validation des développements
 
@@ -250,5 +250,5 @@ Après chaque exécution de tests, je vérifie les résultats et je contrôle ma
 ## Références et remerciements
 
 - OpenStreetMap : Données © contributeurs OpenStreetMap, disponibles sous la licence Open Database License (ODbL). https://www.openstreetmap.org/copyright
-- Kéroul : fiches consultées le 2026-12-06 (dates de consultation dans le tableau comparatif). https://www.keroul.qc.ca/fr/voyage/etablissement
+- Kéroul : fiches consultées le 2026-12-06 (dates de consultation dans l'analyse des données, `docs/data-assessment.md`). https://www.keroul.qc.ca/fr/voyage/etablissement
 - Structure du dépôt et conventions de suivi adaptées du modèle de projet du cours GMQ710 (voirinprof/my_first_gmq_project).
