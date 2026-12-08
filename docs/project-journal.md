@@ -14,13 +14,14 @@ Journal de bord du projet : travaux réalisés, décisions prises et prochaines 
 - Tableau comparatif final produit (`data/outputs/tableau-comparatif.csv`, régénérable par `src/comparative_table.py`) : 4 « Informations semblables », 1 « Informations différentes » (Le Concorde), 5 « Comparaison non possible (à examiner) », 10 « Information non renseignée ». Dans la strate avec attribut OSM (10 établissements) : 4 semblables, 1 différentes, 5 à examiner. Cotes Kéroul de l'échantillon : 4 Accessible, 12 Partiellement accessible, 4 Non accessible ; années d'évaluation de 2009 à 2026 (une fiche sans année indiquée).
 - J'ai lu les sections mesurées des fiches Kéroul des 5 cas « à examiner » et du cas « différentes » pour comprendre les écarts. Les cas « à examiner » s'expliquent surtout par une différence de granularité : l'attribut `wheelchair` d'OSM décrit l'accès de base, souvent l'entrée, tandis que la cote Kéroul évalue l'ensemble de la visite (entrée, circulation, toilettes, places). Au Palais Montcalm, l'entrée principale a 4 marches et des portes de 75 cm, mais une entrée arrière avec rampe et ascenseur donne accès à tous les étages. Au Théâtre Capitole, l'entrée est bonne, mais un seul étage sur deux est accessible. Au Funiculaire, les portes sont étroites (72 à 78 cm) et les quadriporteurs sont interdits : le `yes` d'OSM semble trop optimiste. Pour Le Concorde, l'entrée est large (104 cm) et tous les étages sont accessibles, mais l'hôtel compte 0 chambre accessible sur 406, ce qui explique la cote « Non accessible ».
 - Correction de deux années d'évaluation après lecture des fiches complètes : Théâtre Capitole et Funiculaire du Vieux-Québec sont évalués en 2025 (et non 2024 comme l'indiquaient les résultats de recherche initiaux).
-- Liste des sources et dates de consultation rédigée (`docs/sources.md`) : extractions OSM du 2026-12-06 et les 20 fiches Kéroul consultées le 2026-12-06.
+- Dates de consultation consignées : extractions OSM du 2026-12-06 et les 20 fiches Kéroul consultées le 2026-12-06 (la liste des 20 établissements est dans l'entrée « Échantillon final » ci-dessous ; les sources et dates de collecte sont documentées dans l'analyse des données).
 - Les trois corrections manuelles d'appariement (Brûlerie FARO, Vieille prison, Funiculaire) sont consignées dans le code (`MANUAL_CORRECTIONS` dans `src/matching.py`, avec la raison de chacune) afin que la reprise du traitement reproduise les appariements que j'ai vérifiés. Reprise vérifiée : le tableau régénéré est identique au tableau final, et les 18 tests automatisés passent.
 - Après une discussion avec le professeur, il m'a demandé d'expliquer dans le rapport ce que signifient les catégories de comparaison. J'ai ajouté au rapport une sous-section qui définit chaque catégorie : « semblables » (même caractéristique, situations compatibles), « différentes » (même caractéristique, situations contradictoires), « à examiner » (niveaux de détail différents), « non renseignée » (attribut absent dans OSM) et « non retrouvé » (aucun élément OSM identifié avec certitude).
 
 ### Décisions prises et raisons
 
 - Aucune nouvelle décision méthodologique ; la vérification manuelle valide les appariements proposés, y compris les trois corrections manuelles documentées.
+- Décision de documentation, à la demande du professeur : définir explicitement chaque catégorie de comparaison dans le rapport (voir ci-dessus).
 
 ### Difficultés et questions ouvertes
 
@@ -89,40 +90,6 @@ Journal de bord du projet : travaux réalisés, décisions prises et prochaines 
 
 ---
 
-## 2026-12-06 — Premiers résultats : extractions OSM et appariements proposés
-
-**Personnes impliquées :** Kamelia Chelali
-
-**Identifiants liés :** M-01, M-02, M-03, T-008 à T-026, D-001 à D-004
-
-### Travaux réalisés
-
-- Alignement du dépôt sur le modèle de projet du cours (voirinprof/my_first_gmq_project) : noms des documents (`project-definition.md`, `data-assessment.md`, `solution-design.md`, `project-journal.md`), `AGENTS.md`, `.gitignore`, tableau de bord et schéma de `dashboard-data.json`, sections du README.
-- README complété : titre, objectifs, méthodologie, données à jour, section « Installation / Exécution du code », vérification des bibliothèques (bibliothèque standard de Python seulement, aucune dépendance externe ; voir `requirements.txt`).
-- Code organisé en scripts Python dans `src/` (`overpass_counts.py`, `overpass_downtown.py`, `wheelchair_query.py`, `matching.py`, `comparative_table.py`), conventions du modèle (identifiants et docstrings en anglais), et tests unitaires dans `tests/test_matching.py`.
-- Comptages OSM par ville entière revérifiés le 2026-12-06 avec la même requête que le comptage initial : Sherbrooke 162, Trois-Rivières 121, Québec 730, Drummondville 14 éléments avec l'attribut `wheelchair` (écarts documentés dans l'analyse des données).
-- Extraction des établissements nommés des trois centres-villes : Sherbrooke 358 (9 avec `wheelchair`), Trois-Rivières 237 (12), Québec 741 (73). Une requête directe de tous les éléments nommés portant l'attribut donne 115 éléments (Sherbrooke 9, Trois-Rivières 12, Québec 94), car elle inclut aussi des éléments non commerciaux (bâtiments, entrées).
-- Premiers appariements proposés et premier brouillon du tableau comparatif : 1 « Informations semblables », 17 « Information non renseignée », 2 « Établissement non retrouvé (à vérifier) ». Ce premier résultat montre que l'attribut `wheelchair` est peu renseigné dans les centres-villes : la comparaison portera surtout sur les informations manquantes, ce qui fait partie de la problématique.
-- Correction manuelle de trois propositions du script, après vérification dans les données brutes : Brûlerie FARO appariée à l'élément OSM exact (node 560635268, même adresse) que le script avait manqué à cause d'une variante de nom ; Bureau d'information touristique et Bibliothèque Gabrielle-Roy classés « non retrouvé (proposé) », car aucun élément OSM nommé ne leur correspond dans l'extraction de leur secteur (les propositions automatiques initiales pointaient vers d'autres établissements et ont été écartées).
-- Précision sur la Vieille prison de Trois-Rivières : sa fiche Kéroul la présente comme faisant partie du complexe muséal du Musée POP, avec sa propre cote « Non accessible » ; les deux fiches restent dans l'échantillon comme cas de différence de granularité entre les sources.
-
-### Décisions prises et raisons
-
-- Aucune décision structurante confirmée à cette étape ; D-001 à D-004 restent « En attente » (voir le tableau de bord).
-
-### Difficultés et questions ouvertes
-
-- Les serveurs Overpass publics ont répondu HTTP 502 lors des premières exécutions ; les scripts essaient maintenant trois serveurs avec réessais.
-- Deux fiches Kéroul datent de 2009 : limite d'actualité à documenter dans le rapport.
-- Date exacte de remise et format attendu : à vérifier dans Moodle.
-
-### Prochaines étapes
-
-- Confirmer les secteurs et la répartition de l'échantillon (D-001 à D-004).
-- Rééquilibrer l'échantillon pour observer aussi les cas où OSM renseigne l'accessibilité, puis vérifier manuellement les appariements.
-
----
-
 ## 2026-12-06 — Confirmation des décisions D-001 à D-004
 
 **Personnes impliquées :** Kamelia Chelali
@@ -148,8 +115,41 @@ Journal de bord du projet : travaux réalisés, décisions prises et prochaines 
 
 ### Prochaines étapes
 
-- Compléter l'échantillon vers 20 établissements à partir des listes Kéroul des trois villes et relever les années d'évaluation manquantes.
-- Vérifier manuellement les appariements proposés.
+- Rééquilibrer l'échantillon et vérifier manuellement les appariements.
+
+---
+
+## 2026-12-06 — Premiers résultats : extractions OSM et appariements proposés
+
+**Personnes impliquées :** Kamelia Chelali
+
+**Identifiants liés :** M-01, M-02, M-03, T-008 à T-026, D-001 à D-004
+
+### Travaux réalisés
+
+- Alignement du dépôt sur le modèle de projet du cours (voirinprof/my_first_gmq_project) : noms des documents (`project-definition.md`, `data-assessment.md`, `solution-design.md`, `project-journal.md`), `AGENTS.md`, `.gitignore`, tableau de bord et schéma de `dashboard-data.json`, sections du README.
+- README complété : titre, objectifs, méthodologie, données à jour, section « Installation / Exécution du code », vérification des bibliothèques (bibliothèque standard de Python seulement, aucune dépendance externe ; voir `requirements.txt`).
+- Code organisé en scripts Python dans `src/` (`overpass_counts.py`, `overpass_downtown.py`, `wheelchair_query.py`, `matching.py`, `comparative_table.py`), conventions du modèle (identifiants et docstrings en anglais), et tests unitaires dans `tests/test_matching.py`.
+- Comptages OSM par ville entière revérifiés le 2026-12-06 avec la même requête que le comptage initial : Sherbrooke 162, Trois-Rivières 121, Québec 730, Drummondville 14 éléments avec l'attribut `wheelchair` (écarts documentés dans l'analyse des données).
+- Extraction des établissements nommés des trois centres-villes : Sherbrooke 358 (9 avec `wheelchair`), Trois-Rivières 237 (12), Québec 741 (73). Une requête directe de tous les éléments nommés portant l'attribut donne 115 éléments (Sherbrooke 9, Trois-Rivières 12, Québec 94), car elle inclut aussi des éléments non commerciaux (bâtiments, entrées).
+- Premiers appariements proposés et premier brouillon du tableau comparatif : 1 « Informations semblables », 17 « Information non renseignée », 2 « Établissement non retrouvé (à vérifier) ». Ce premier résultat montre que l'attribut `wheelchair` est peu renseigné dans les centres-villes : la comparaison portera surtout sur les informations manquantes, ce qui fait partie de la problématique.
+- Correction manuelle de trois propositions du script, après vérification dans les données brutes : Brûlerie FARO appariée à l'élément OSM exact (node 560635268, même adresse) que le script avait manqué à cause d'une variante de nom ; Bureau d'information touristique et Bibliothèque Gabrielle-Roy classés « non retrouvé (proposé) », car aucun élément OSM nommé ne leur correspond dans l'extraction de leur secteur (les propositions automatiques initiales pointaient vers d'autres établissements et ont été écartées).
+- Précision sur la Vieille prison de Trois-Rivières : sa fiche Kéroul la présente comme faisant partie du complexe muséal du Musée POP, avec sa propre cote « Non accessible » ; les deux fiches restent dans l'échantillon comme cas de différence de granularité entre les sources.
+
+### Décisions prises et raisons
+
+- Aucune décision structurante confirmée à cette étape ; D-001 à D-004 restent « En attente » (voir le tableau de bord).
+
+### Difficultés et questions ouvertes
+
+- Les serveurs Overpass publics ont répondu HTTP 502 lors des premières exécutions ; les scripts essaient maintenant trois serveurs avec réessais.
+- Deux fiches Kéroul datent de 2009 (une seule reste dans l'échantillon final) : limite d'actualité à documenter dans le rapport.
+- Date exacte de remise et format attendu : à vérifier dans Moodle.
+
+### Prochaines étapes
+
+- Confirmer les secteurs et la répartition de l'échantillon (D-001 à D-004).
+- Rééquilibrer l'échantillon pour observer aussi les cas où OSM renseigne l'accessibilité, puis vérifier manuellement les appariements.
 
 ---
 
@@ -164,7 +164,7 @@ Journal de bord du projet : travaux réalisés, décisions prises et prochaines 
 - Répertoire Kéroul localisé : https://www.keroul.qc.ca/fr/voyage/etablissement (4 103 établissements). Recherche par texte + filtre région : Sherbrooke 54, Trois-Rivières 46, Québec 232 fiches.
 - Cotes relevées : Accessible / Partiellement accessible / Non accessible ; chaque fiche donne l'année d'évaluation et des sections mesurées (entrée, stationnement, toilettes...).
 - Premiers candidats de centre-ville relevés avec cote, adresse et URL de fiche (`data/processed/candidats_keroul.csv`, consultation du 2026-12-06).
-- Conditions d'utilisation Kéroul consultées : aucune licence ouverte trouvée pour les données du répertoire. Les informations seront utilisées en citation académique limitée aux fiches consultées (nom, cote, date), sans donnée Kéroul brute committée.
+- Conditions d'utilisation Kéroul consultées : aucune licence ouverte trouvée pour les données du répertoire. Les informations des fiches consultées (nom, cote, année d'évaluation, dates) sont utilisées en citation académique limitée dans les fichiers de travail et le tableau comparatif ; aucune donnée Kéroul brute n'est committée dans le dépôt (le contenu de `data/` est exclu par le `.gitignore`) et la base Kéroul n'est pas redistribuée.
 
 ### Décisions prises et raisons
 
