@@ -49,8 +49,8 @@ Quelles sont les ressemblances, les différences et les informations manquantes 
 - Le choix de partir de Kéroul influence les résultats.
 - Les établissements avec attribut `wheelchair` sont volontairement surreprésentés dans l'échantillon (10 sur 20, contre environ 7 % dans les centres-villes) : les proportions observées dans le tableau ne doivent pas être généralisées. Les résultats sont présentés par strate et pour l'ensemble.
 - Les classifications des deux sources peuvent être difficiles à comparer.
-- Certains établissements peuvent ne pas être retrouvés avec certitude dans OSM.
-- Les informations peuvent être absentes, imprécises ou anciennes (une fiche Kéroul date de 2009 (Hôtel Gouverneur) et une fiche n'indique aucune année d'évaluation).
+- Les 20 appariements ont été vérifiés manuellement et confirmés ; aucun établissement n'est « non retrouvé ».
+- Les informations peuvent être absentes, imprécises ou anciennes (une fiche Kéroul date de 2009 (Hôtel Gouverneur) et une fiche (Maison de la culture de Trois-Rivières) n'indique aucune année d'évaluation).
 
 ## Équipe
 
@@ -69,7 +69,7 @@ L'assistant IA m'a aidée à comprendre les étapes du projet et à faciliter le
 - **Tableau comparatif (fait)** : 4 informations semblables, 1 information différente (Le Concorde), 5 comparaisons non possibles (à examiner) et 10 informations non renseignées, aucun établissement « non retrouvé ». Les 10 « informations non renseignées » correspondent exactement à la strate sans attribut `wheelchair` : elles découlent du plan d'échantillonnage (10/10) et ne mesurent pas la fréquence de l'information manquante. Ce sont les comptages d'ensemble ci-dessus qui renseignent sur la rareté de l'attribut dans OSM. Dans la strate avec attribut (10 établissements), 4 comparaisons sont semblables, 1 différente et 5 sont à examiner, surtout à cause de la différence de granularité entre `wheelchair` (accès de base, souvent l'entrée) et la cote Kéroul (visite complète).
 - **Rapport (fait)** : problématique, méthode, catégories de comparaison définies, résultats, limites et conclusion. Les résultats reposent sur l'extraction du 2026-12-06 ; un programme d'actualisation (`main.py`, `src/refresh_osm_sample.py`) permet de récupérer plus tard les valeurs OSM à jour des 20 établissements, sans modifier les évaluations Kéroul.
 
-Prochaines étapes : finaliser le rapport, rencontre avec le professeur le 8 décembre, puis remise selon l'échéance et le format confirmés sur Moodle.
+Prochaine étape : remise sur Moodle avant le lundi 14 décembre 2026, minuit (rapport, tableau comparatif et codes).
 
 ## Méthode
 
@@ -174,6 +174,7 @@ Extraction des établissements nommés des trois centres-villes (2026-12-06) :
 4. `python src/matching.py` — propose un appariement OSM pour chaque établissement Kéroul ; résultat dans `data/processed/appariement_propose.csv`. Vérifier ensuite manuellement chaque appariement en ouvrant le lien OSM et la fiche Kéroul.
 5. `python src/comparative_table.py` — produit le tableau comparatif dans `data/outputs/tableau-comparatif.csv` (appariements vérifiés manuellement le 2026-12-06).
 6. `python src/wheelchair_query.py` — liste tous les éléments nommés portant l'attribut `wheelchair` dans les trois secteurs ; résultat dans `data/processed/osm_wheelchair_centres_villes.csv`.
+7. (Optionnel, après le projet) `python main.py` — actualise les valeurs OSM des 20 établissements de l'échantillon (`src/refresh_osm_sample.py`) ; les évaluations Kéroul ne sont pas modifiées.
 
 Les serveurs Overpass publics peuvent répondre temporairement HTTP 502 : les scripts essaient trois serveurs avec réessais.
 
