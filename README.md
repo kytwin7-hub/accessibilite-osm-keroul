@@ -61,13 +61,13 @@ L'assistant IA m'a aidée à comprendre les étapes du projet et à faciliter le
 
 ## Avancement
 
-État au 2026-12-07 : **étape 4 terminée — le tableau comparatif est constitué et vérifié.**
+État au 2026-12-13 : **projet terminé — rapport finalisé, tableau comparatif vérifié et codes réécrits.**
 
 - **Extraction OSM (faite)** : 1 336 établissements nommés dans les trois centres-villes, dont 94 portent l'attribut `wheelchair` (environ 7 %) : Sherbrooke 9 sur 358, Trois-Rivières 12 sur 237, Québec 73 sur 741. Le résultat principal est donc la **rareté de l'information d'accessibilité dans OSM**. De plus, les établissements à la fois étiquetés dans OSM et évalués par Kéroul sont encore plus rares : 11 trouvés après vérification de 25 fiches plausibles (Sherbrooke 1, Trois-Rivières 2, Québec 8).
 - **Échantillon (fait)** : 20 établissements présents dans les deux sources, stratifiés 10 avec attribut OSM / 10 sans. Mon premier échantillon comptait 17 établissements sans attribut, ce qui rendait la comparaison pauvre ; je l'ai rééquilibré après avoir vérifié les fiches Kéroul des établissements étiquetés des trois secteurs.
 - **Appariement et vérification (faits)** : j'ai vérifié manuellement les 20 appariements et confirmé qu'ils sont corrects. Trois corrections manuelles sont documentées : Brûlerie FARO, Vieille prison et Funiculaire.
 - **Tableau comparatif (fait)** : 4 informations semblables, 1 information différente (Le Concorde), 5 comparaisons non possibles (à examiner) et 10 informations non renseignées, aucun établissement « non retrouvé ». Les 10 « informations non renseignées » correspondent exactement à la strate sans attribut `wheelchair` : elles découlent du plan d'échantillonnage (10/10) et ne mesurent pas la fréquence de l'information manquante. Ce sont les comptages d'ensemble ci-dessus qui renseignent sur la rareté de l'attribut dans OSM. Dans la strate avec attribut (10 établissements), 4 comparaisons sont semblables, 1 différente et 5 sont à examiner, surtout à cause de la différence de granularité entre `wheelchair` (accès de base, souvent l'entrée) et la cote Kéroul (visite complète).
-- **Rapport (en cours)** : méthode, résultats et limites. Les cinq catégories de comparaison y sont définies : « semblables » (même caractéristique, situations compatibles), « différentes » (même caractéristique, situations contradictoires), « à examiner » (niveaux de détail différents), « non renseignée » (attribut absent dans OSM) et « non retrouvé » (aucun élément OSM identifié avec certitude).
+- **Rapport (fait)** : problématique, méthode, catégories de comparaison définies, résultats, limites et conclusion. Les résultats reposent sur l'extraction du 2026-12-06 ; un programme d'actualisation (`main.py`, `src/refresh_osm_sample.py`) permet de récupérer plus tard les valeurs OSM à jour des 20 établissements, sans modifier les évaluations Kéroul.
 
 Prochaines étapes : finaliser le rapport, rencontre avec le professeur le 8 décembre, puis remise selon l'échéance et le format confirmés sur Moodle.
 
@@ -202,7 +202,7 @@ Exemple :
     │   ├── raw/         # Extractions brutes (non modifiées)
     │   ├── processed/   # Données préparées
     │   └── outputs/     # Résultats produits (tableau comparatif)
-    ├── docs/            # Cadrage, données, conception et journal
+    ├── docs/            # Cadrage, données, conception, rapport et journal
     ├── src/             # Scripts Python (requêtes, appariement, tableau)
     ├── tests/           # Tests unitaires
     └── dashboard/       # Tableau de bord de suivi du projet
@@ -241,8 +241,6 @@ Les décisions structurantes sont ajoutées au journal du projet avec leur statu
 - Conception de la solution (`docs/solution-design.md`)
 - Journal du projet (`docs/project-journal.md`)
 
-Le rapport est remis séparément du dépôt, selon le format et l'échéance confirmés sur Moodle.
-
 ## Validation des développements
 
 Après chaque exécution de tests, je vérifie les résultats et je contrôle manuellement les appariements avant de les retenir. Une tâche ou une milestone ne passe au statut Terminé qu'après cette vérification. L'assistant IA m'aide à comprendre les résultats et à préparer les vérifications ; la validation finale reste la mienne.
@@ -250,5 +248,5 @@ Après chaque exécution de tests, je vérifie les résultats et je contrôle ma
 ## Références et remerciements
 
 - OpenStreetMap : Données © contributeurs OpenStreetMap, disponibles sous la licence Open Database License (ODbL). https://www.openstreetmap.org/copyright
-- Kéroul : fiches consultées le 2026-12-06 (dates de consultation dans l'analyse des données, `docs/data-assessment.md`). https://www.keroul.qc.ca/fr/voyage/etablissement
+- Kéroul : fiches consultées le 2026-12-06 (dates de consultation dans le tableau comparatif). https://www.keroul.qc.ca/fr/voyage/etablissement
 - Structure du dépôt et conventions de suivi adaptées du modèle de projet du cours GMQ710 (voirinprof/my_first_gmq_project).
